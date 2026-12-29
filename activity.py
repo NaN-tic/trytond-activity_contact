@@ -52,6 +52,22 @@ class ActivityParty(sequence_ordered(), ModelView, ModelSQL, metaclass=PoolMeta)
     def default_company(cls):
         return Transaction().context.get('company')
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.party:
+            parts.append(self.party.rec_name)
+        if self.activity:
+            parts.append(self.activity.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('party.rec_name', *clause[1:]),
+            ('activity.rec_name', *clause[1:]),
+            ]
+
 class Activity(metaclass=PoolMeta):
     'Activity'
     __name__ = "activity.activity"
