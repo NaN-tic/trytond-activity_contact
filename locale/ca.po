@@ -45,3 +45,15 @@ msgstr "Usuari modificació"
 msgctxt "model:activity.activity-party.party,name:"
 msgid "Activity"
 msgstr "Activitat"
+
+msgctxt "field:activity.activity-party.party,allowed_contacts:"
+msgid "Allowed Contacts"
+msgstr "Contactes permesos"
+
+msgctxt "field:activity.activity-party.party,company:"
+msgid "Company"
+msgstr "Empresa"
+
+msgctxt "model:ir.rule.group,name:rule_group_activity_party_companies"
+msgid "User in companies"
+msgstr "Usuari a les empreses"
